@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unit Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .converter {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            width: 420px;
+        }
+        h2 { color: #1a3c6e; text-align: center; margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        select, input[type='number'] {
+            width: 100%;
+            padding: 9px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        .result-box {
+            background: #e8f0fe;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            text-align: center;
+            color: #1a3c6e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter">
+        <h2>Unit Converter</h2>
+ 
+        <!-- Category Selection -->
+        <label for="category">Select Category:</label>
+        <select id="category" onchange="updateUnits()">
+            <option value="length">Length</option>
+            <option value="weight">Weight</option>
+            <option value="temperature">Temperature</option>
+        </select>
+ 
+        <!-- Input Value -->
+        <label for="inputValue">Enter Value:</label>
+        <input type="number" id="inputValue"
+               placeholder="e.g. 100" onchange="convert()">
+ 
+        <!-- From Unit -->
+        <label for="fromUnit">From Unit:</label>
+        <select id="fromUnit" onchange="convert()"></select>
+ 
+        <!-- To Unit -->
+        <label for="toUnit">To Unit:</label>
+        <select id="toUnit" onchange="convert()"></select>
+ 
+        <!-- Result -->
+        <div class="result-box" id="result">
+            Result will appear here
+        </div>
+    </div>
+ 
+    <script>
+        // Unit data for each category
+        const units = {
+            length: ['Meter', 'Kilometer', 'Centimeter',
+                     'Millimeter', 'Mile', 'Foot', 'Inch'],
+            weight: ['Kilogram', 'Gram', 'Milligram',
+                     'Pound', 'Ounce'],
+            temperature: ['Celsius', 'Fahrenheit', 'Kelvin']
+        };
+ 
+        // Conversion to base unit (Meter, Kilogram, Celsius)
+        const toBase = {
+            // Length -> Meters
+            Meter: 1, Kilometer: 1000, Centimeter: 0.01,
+            Millimeter: 0.001, Mile: 1609.34, Foot: 0.3048,
+            Inch: 0.0254,
+            // Weight -> Kilograms
+            Kilogram: 1, Gram: 0.001, Milligram: 0.000001,
+            Pound: 0.453592, Ounce: 0.0283495
+        };
+ 
+        // Populate unit dropdowns based on selected category
+        function updateUnits() {
+            const cat      = document.getElementById('category').value;
+            const fromSel  = document.getElementById('fromUnit');
+            const toSel    = document.getElementById('toUnit');
+            fromSel.innerHTML = '';
+            toSel.innerHTML   = '';
+            units[cat].forEach(function(unit) {
+                fromSel.innerHTML += `<option value="${unit}">${unit}</option>`;
+                toSel.innerHTML   += `<option value="${unit}">${unit}</option>`;
+            });
+            // Default: select second option for 'To' unit
+            if (toSel.options.length > 1) toSel.selectedIndex = 1;
+            convert();
+        }
+ 
+        // Perform the conversion
+        function convert() {
+            const cat   = document.getElementById('category').value;
+            const val   = parseFloat(document.getElementById('inputValue').value);
+            const from  = document.getElementById('fromUnit').value;
+            const to    = document.getElementById('toUnit').value;
+            const result = document.getElementById('result');
+ 
+            if (isNaN(val)) {
+                result.textContent = 'Please enter a valid number.';
+                return;
+            }
+ 
+            let converted;
+            if (cat === 'temperature') {
+                // Special case for temperature
+                converted = convertTemperature(val, from, to);
+            } else {
+                // Convert to base then to target
+                const base = val * toBase[from];
+                converted  = base / toBase[to];
+            }
+ 
+            result.textContent =
+                val + ' ' + from + ' = ' +
+                converted.toFixed(4) + ' ' + to;
+        }
+ 
+        function convertTemperature(val, from, to) {
+            // Step 1: Convert to Celsius
+            let celsius;
+            if (from === 'Celsius')    celsius = val;
+            else if (from === 'Fahrenheit') celsius = (val - 32) * 5/9;
+            else                       celsius = val - 273.15; // Kelvin
+ 
+            // Step 2: Convert from Celsius to target
+            if (to === 'Celsius')      return celsius;
+            if (to === 'Fahrenheit')   return celsius * 9/5 + 32;
+            return celsius + 273.15;   // Kelvin
+        }
+ 
+        // Initialize on page load
+        updateUnits();
+    </script>
+</body>
+</html>

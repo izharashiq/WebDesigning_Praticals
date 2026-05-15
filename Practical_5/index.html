@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: #1a3c6e;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+        .radio-group label,
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+            margin-left: 5px;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #1a3c6e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        input[type="submit"]:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>User Registration</h2>
+        <form action="#" method="POST">
+ 
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname"
+                       placeholder="Enter your full name" required>
+            </div>
+ 
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+ 
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Create a password" required>
+            </div>
+ 
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob">
+            </div>
+ 
+            <!-- Gender (Radio Buttons) -->
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <span>
+                        <input type="radio" name="gender" value="male" id="male">
+                        <label for="male">Male</label>
+                    </span>
+                    <span>
+                        <input type="radio" name="gender" value="female" id="female">
+                        <label for="female">Female</label>
+                    </span>
+                    <span>
+                        <input type="radio" name="gender" value="other" id="other">
+                        <label for="other">Other</label>
+                    </span>
+                </div>
+            </div>
+ 
+            <!-- Course (Dropdown) -->
+            <div class="form-group">
+                <label for="course">Course:</label>
+                <select id="course" name="course">
+                    <option value="">-- Select Course --</option>
+                    <option value="bca">BCA</option>
+                    <option value="mca">MCA</option>
+                    <option value="bscit">B.Sc. IT</option>
+                    <option value="bcom">B.Com</option>
+                </select>
+            </div>
+ 
+            <!-- Hobbies (Checkboxes) -->
+            <div class="form-group">
+                <label>Hobbies:</label>
+                <div class="checkbox-group">
+                    <span>
+                        <input type="checkbox" name="hobbies" value="reading" id="reading">
+                        <label for="reading">Reading</label>
+                    </span>
+                    <span>
+                        <input type="checkbox" name="hobbies" value="sports" id="sports">
+                        <label for="sports">Sports</label>
+                    </span>
+                    <span>
+                        <input type="checkbox" name="hobbies" value="music" id="music">
+                        <label for="music">Music</label>
+                    </span>
+                </div>
+            </div>
+ 
+            <!-- Address (Textarea) -->
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" rows="3"
+                          placeholder="Enter your address"></textarea>
+            </div>
+ 
+            <!-- Submit Button -->
+            <div class="form-group">
+                <input type="submit" value="Register">
+            </div>
+ 
+        </form>
+    </div>
+</body>
+</html>

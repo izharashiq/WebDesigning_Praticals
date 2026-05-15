@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a3c6e 0%, #2563eb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+ 
+        /* Login Card */
+        .login-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            width: 380px;
+        }
+ 
+        /* College Logo Area */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .logo-area .logo-circle {
+            width: 65px;
+            height: 65px;
+            background: #1a3c6e;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .logo-area h2 {
+            font-size: 1.2em;
+            color: #1a3c6e;
+        }
+        .logo-area p {
+            font-size: 0.85em;
+            color: #888;
+        }
+ 
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.88em;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 7px;
+            font-size: 0.95em;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+ 
+        /* Options Row */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            font-size: 0.85em;
+        }
+        .options-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #555;
+            cursor: pointer;
+        }
+        .options-row a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .options-row a:hover { text-decoration: underline; }
+ 
+        /* Login Button */
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #1a3c6e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-login:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+        .btn-login:active { transform: translateY(0); }
+ 
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 18px 0;
+            position: relative;
+            color: #aaa;
+            font-size: 0.85em;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #ddd;
+        }
+        .divider::before { left: 0; }
+        .divider::after  { right: 0; }
+ 
+        /* Register Link */
+        .register-link {
+            text-align: center;
+            font-size: 0.88em;
+            color: #555;
+        }
+        .register-link a {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .register-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+ 
+        <!-- Logo / College Name -->
+        <div class="logo-area">
+            <div class="logo-circle">G</div>
+            <h2>Government Degree College Dooru</h2>
+            <p>Student Portal Login</p>
+        </div>
+ 
+        <!-- Login Form -->
+        <form action="#" method="POST">
+ 
+            <div class="form-group">
+                <label for="username">Email / Username</label>
+                <input type="email" id="username" name="username"
+                       placeholder="Enter your email" required>
+            </div>
+ 
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password" required>
+            </div>
+ 
+            <div class="options-row">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+                <a href="#">Forgot password?</a>
+            </div>
+ 
+            <button type="submit" class="btn-login">Login</button>
+ 
+        </form>
+ 
+        <div class="divider">or</div>
+ 
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </div>
+    </div>
+</body>
+</html>

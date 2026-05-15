@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Table Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid #999;
+            padding: 12px;
+            vertical-align: top;
+        }
+        /* Header Row */
+        .header {
+            background-color: #1a3c6e;
+            color: white;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        /* Sidebar */
+        .sidebar {
+            background-color: #dbeafe;
+            width: 20%;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin: 8px 0;
+        }
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #1a3c6e;
+            font-weight: bold;
+        }
+        /* Main Content */
+        .main {
+            background-color: #ffffff;
+            width: 80%;
+        }
+        /* Footer */
+        .footer {
+            background-color: #1a3c6e;
+            color: white;
+            text-align: center;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <!-- Row 1: Header (spans 2 columns) -->
+        <tr>
+            <td colspan="2" class="header">
+                Government Degree College Dooru
+            </td>
+        </tr>
+ 
+        <!-- Row 2: Sidebar + Main Content -->
+        <tr>
+            <td class="sidebar">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Faculty</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </td>
+            <td class="main">
+                <h2>Welcome to Our College</h2>
+                <p>
+                    This is the main content area. Here you can place
+                    announcements, news, and other important information.
+                </p>
+                <p>
+                    Our college offers undergraduate and postgraduate
+                    programs in Computer Science, Commerce, and Arts.
+                </p>
+                <h3>Latest Announcements</h3>
+                <ul>
+                    <li>Admissions open for 2025-26 academic year.</li>
+                    <li>Annual Sports Day on 25th March.</li>
+                    <li>Seminar on AI on 10th April.</li>
+                </ul>
+            </td>
+        </tr>
+ 
+        <!-- Row 3: Footer (spans 2 columns) -->
+        <tr>
+            <td colspan="2" class="footer">
+                &copy; 2025 Government Degree College Dooru. All Rights Reserved.
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

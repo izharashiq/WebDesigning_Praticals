@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Changer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: #f0f4ff;
+        }
+        h1 { color: #1a3c6e; }
+        #displayImage {
+            width: 320px;
+            height: 220px;
+            object-fit: cover;
+            border: 3px solid #2563eb;
+            border-radius: 10px;
+            display: block;
+            margin: 20px auto;
+            transition: opacity 0.3s ease;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            background: #1a3c6e;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        button:hover { background: #2563eb; }
+        #caption {
+            font-size: 1em;
+            color: #555;
+            margin-top: 8px;
+        }
+        #counter {
+            margin-top: 8px;
+            color: #888;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Slideshow</h1>
+ 
+    <!-- The image element whose src we will change -->
+    <img id="displayImage"
+         src="https://picsum.photos/seed/nature/320/220"
+         alt="Slideshow Image">
+ 
+    <p id="caption">Nature</p>
+    <p id="counter">Image 1 of 5</p>
+ 
+    <div class="btn-group">
+        <button onclick="prevImage()">&larr; Previous</button>
+        <button onclick="nextImage()">Next &rarr;</button>
+    </div>
+ 
+    <script>
+        // Array of image objects with src and caption
+        const images = [
+            {
+                src: 'https://picsum.photos/seed/nature/320/220',
+                caption: 'Nature'
+            },
+            {
+                src: 'https://picsum.photos/seed/city/320/220',
+                caption: 'City'
+            },
+            {
+                src: 'https://picsum.photos/seed/ocean/320/220',
+                caption: 'Ocean'
+            },
+            {
+                src: 'https://picsum.photos/seed/mountains/320/220',
+                caption: 'Mountains'
+            },
+            {
+                src: 'https://picsum.photos/seed/forest/320/220',
+                caption: 'Forest'
+            }
+        ];
+ 
+        let currentIndex = 0;  // Tracks current image position
+ 
+        // Function to update the image and caption
+        function updateImage() {
+            const imgEl   = document.getElementById('displayImage');
+            const caption = document.getElementById('caption');
+            const counter = document.getElementById('counter');
+ 
+            imgEl.style.opacity = '0';  // Fade out
+ 
+            setTimeout(function() {
+                // Change the src attribute
+                imgEl.src     = images[currentIndex].src;
+                caption.textContent = images[currentIndex].caption;
+                counter.textContent =
+                    'Image ' + (currentIndex + 1) + ' of ' + images.length;
+                imgEl.style.opacity = '1';  // Fade in
+            }, 300);
+        }
+ 
+        // Next image button
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateImage();
+        }
+ 
+        // Previous image button
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateImage();
+        }
+    </script>
+</body>
+</html>
